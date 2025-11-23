@@ -90,7 +90,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
     
     @action(detail=True, methods=['get'])
-    def similar(self, request, slug=None):
+    def similar(self, request):
         """Get similar products from same category"""
         product = self.get_object()
         similar_products = self.get_queryset().filter(
