@@ -37,10 +37,41 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         if options['clear']:
             self.stdout.write(self.style.WARNING('Clearing existing data...'))
+            
+            # Delete image files from media folder before deleting database records
+            product_images = ProductImage.objects.all()
+            for img in product_images:
+                if img.image:
+                    try:
+                        img_path = img.image.path
+                        if os.path.exists(img_path):
+                            os.remove(img_path)
+                    except Exception as e:
+                        # File might already be deleted or path issue
+                        pass
+            
+            # Delete database records
             ProductImage.objects.all().delete()
             Product.objects.all().delete()
             Category.objects.all().delete()
-            self.stdout.write(self.style.SUCCESS('Existing data cleared!'))
+            
+            # Also clean up the products directory in media folder
+            products_media_dir = os.path.join(settings.MEDIA_ROOT, 'products')
+            if os.path.exists(products_media_dir):
+                try:
+                    # Remove all files in products directory
+                    for filename in os.listdir(products_media_dir):
+                        file_path = os.path.join(products_media_dir, filename)
+                        try:
+                            if os.path.isfile(file_path):
+                                os.remove(file_path)
+                        except Exception as e:
+                            pass
+                    self.stdout.write(self.style.SUCCESS('✓ Old product images deleted from media folder'))
+                except Exception as e:
+                    self.stdout.write(self.style.WARNING(f'⚠ Could not clean media/products folder: {str(e)}'))
+            
+            self.stdout.write(self.style.SUCCESS('✅ Existing data cleared!'))
 
         self.images_dir = options.get('images_dir')
         self.use_placeholders = options.get('use_placeholders')

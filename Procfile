@@ -1,0 +1,1 @@
+web: gunicorn Chakki_Atta_project.wsgi --log-file -
