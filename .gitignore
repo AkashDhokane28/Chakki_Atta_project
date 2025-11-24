@@ -1,0 +1,59 @@
+# ============================
+# Django & Python Ignore File
+# ============================
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django specific
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3
+media/
+static/
+staticfiles/
+
+# Environment files
+.env
+*.env
+.env.*
+.env.local
+.Procfile
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Migrations (optional — only ignore if you don't want to push them)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Byte-compiled / optimized / DLL files
+*.dll
+*.so
+*.dylib
+
+# Compiled source
+*.o
+*.a
+*.out
+*.exe
+
+# Node (if using React/JS)
+node_modules/
